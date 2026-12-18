@@ -1,0 +1,261 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-pointpillars
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Reference code
+    source: nutonomy/second.pytorch
+    url: https://github.com/nutonomy/second.pytorch
+    license: MIT
+  - component: '`pointpillars` weights'
+    source: Black Sesame Technologies (trained on KITTI)
+    url: null
+    license: MIT (this repository)
+  - component: mmdetection3d weights
+    source: open-mmlab/mmdetection3d
+    url: https://github.com/open-mmlab/mmdetection3d
+    license: Apache-2.0
+  - component: Training data
+    source: KITTI
+    url: https://www.cvlibs.net/datasets/kitti/
+    license: CC BY-NC-SA 3.0
+conversion_inputs:
+  included:
+  - path: conversion/assets/pointpillars_mmdet3d_3class/pointpillars_mmdet3d_3class.onnx
+    size: 19340955
+    sha256: 4fdaaa1ab69c874e29952e6e14c1d886971aa059904369fc1b9a5e365c22e9bc
+  - path: conversion/assets/pointpillars_mmdet3d_car/pointpillars_mmdet3d_car.onnx
+    size: 19260869
+    sha256: 7f8b26796d863981e3ab27eec481a5cd27be1fa6cec30854c1c875fb6d18d39f
+  - path: conversion/assets/pointpillars/PointPillars204.pth
+    size: 21897627
+    sha256: 968bcc607954bec3688115b2ebf82c5b1b251405f3180b4f9cf579ec635ceca9
+  - path: conversion/assets/pointpillars/torch_frozen_model.onnx
+    size: 5415219
+    sha256: cf89a56659af015dced7de7bd15a6957d00be7628a8e8c975f06bb8ba7bfdfd4
+  not_included: []
+tasks:
+  lidar3d:
+  - pointpillars
+  - pointpillars_mmdet3d_3class
+  - pointpillars_mmdet3d_car
+models:
+  pointpillars:
+    task: lidar3d
+    chips:
+      a1000:
+        parts:
+        - package: pointpillars-a1000
+          stage: null
+          path: model/a1000/pointpillars-a1000
+          config: conversion/configs/a1000/pointpillars-a1000/lidar3d.yaml
+          benchmark: benchmarks/a1000/pointpillars-a1000/lidar3d.md
+          model_uid: 2123016634
+          inputs:
+          - name: '0'
+            shape:
+            - 1
+            - 10
+            - 400
+            - 352
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 352
+            - 400
+            - 1
+          n_outputs: 12
+          size: 1551877
+          files:
+            pointpillar_backbone.ModelGraph.bin: ecf7a9d46ae202a3c0bf9348d6d9ff06ff2a4f7f856bcb307cdc8760ad85ef0d
+            pointpillar_backbone.ModelGraph.bin.txt: abcee167302ef10b552c2a6acd4b7eeba333941cdafae7c505a61c614d972545
+            pointpillar_backbone.meta: 09a98c60ea900bc7672a31d43fb03f27995df2ebd4c6d27d07e9d227882bf57f
+            pointpillar_backbone.sdag.bin: 210aab9d70dcdc4af0cf35fd551b38edfe17be5d6d545078a448571f27dd0c6e
+            weights.bin: 6ce598f3de4005bf3f3de9cc4ce36fb0da4be7e49c51dbadef04f27049b9889e
+          board_status: supported
+      c1200:
+        parts:
+        - package: pointpillars-c1200
+          stage: null
+          path: model/c1200/pointpillars-c1200
+          config: conversion/configs/c1200/pointpillars-c1200/lidar3d.yaml
+          benchmark: benchmarks/c1200/pointpillars-c1200/lidar3d.md
+          model_uid: 2123016634
+          inputs:
+          - name: '0'
+            shape:
+            - 1
+            - 10
+            - 400
+            - 352
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 352
+            - 400
+            - 1
+          n_outputs: 12
+          size: 1551875
+          files:
+            pointpillar_backbone.ModelGraph.bin: ecf7a9d46ae202a3c0bf9348d6d9ff06ff2a4f7f856bcb307cdc8760ad85ef0d
+            pointpillar_backbone.ModelGraph.bin.txt: abcee167302ef10b552c2a6acd4b7eeba333941cdafae7c505a61c614d972545
+            pointpillar_backbone.meta: 5024f0887144f692f41b793e8b2f2eb771c0548b4fd5b2c5c66fa0ec7163b4f2
+            pointpillar_backbone.sdag.bin: 210aab9d70dcdc4af0cf35fd551b38edfe17be5d6d545078a448571f27dd0c6e
+            weights.bin: 4b664b012807d92a00573b41092a98bdee15cf1f7f9e7f2bcdb025b22eec9d94
+          board_status: supported
+  pointpillars_mmdet3d_3class:
+    task: lidar3d
+    chips:
+      a1000:
+        parts:
+        - package: pointpillars_mmdet3d_3class-a1000
+          stage: null
+          path: model/a1000/pointpillars_mmdet3d_3class-a1000
+          config: conversion/configs/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.yaml
+          benchmark: benchmarks/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.md
+          model_uid: 3098087437
+          inputs:
+          - name: spatial_features
+            shape:
+            - 1
+            - 64
+            - 496
+            - 432
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 432
+            - 496
+            - 1
+          n_outputs: 1
+          size: 4869965
+          files:
+            pointpillars_mmdet3d_3class.ModelGraph.bin: ecf7a9d46ae202a3c0bf9348d6d9ff06ff2a4f7f856bcb307cdc8760ad85ef0d
+            pointpillars_mmdet3d_3class.ModelGraph.bin.txt: abcee167302ef10b552c2a6acd4b7eeba333941cdafae7c505a61c614d972545
+            pointpillars_mmdet3d_3class.meta: d1bdba1ffe09236705cc9066d987f7e5d7413cd7740f61948d15f5ff6d022ab4
+            pointpillars_mmdet3d_3class.sdag.bin: 453a51cfd10655c35be729d368a8d7f55b86a09c1f1820d78497b1bf3a98c257
+            weights.bin: 0e5091dcfd0980e8228b1cb111f164cfe68c9906b3f23ad8653d065e7a4f7402
+          board_status: supported
+      c1200:
+        parts:
+        - package: pointpillars_mmdet3d_3class-c1200
+          stage: null
+          path: model/c1200/pointpillars_mmdet3d_3class-c1200
+          config: conversion/configs/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.yaml
+          benchmark: benchmarks/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.md
+          model_uid: 3098087437
+          inputs:
+          - name: spatial_features
+            shape:
+            - 1
+            - 64
+            - 496
+            - 432
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 432
+            - 496
+            - 1
+          n_outputs: 1
+          size: 4869963
+          files:
+            pointpillars_mmdet3d_3class.ModelGraph.bin: ecf7a9d46ae202a3c0bf9348d6d9ff06ff2a4f7f856bcb307cdc8760ad85ef0d
+            pointpillars_mmdet3d_3class.ModelGraph.bin.txt: abcee167302ef10b552c2a6acd4b7eeba333941cdafae7c505a61c614d972545
+            pointpillars_mmdet3d_3class.meta: 116b238e4de48b424d0b5a8e12eb793e68a54a20017c9cbc8e8f4bba60ad9a39
+            pointpillars_mmdet3d_3class.sdag.bin: 453a51cfd10655c35be729d368a8d7f55b86a09c1f1820d78497b1bf3a98c257
+            weights.bin: 059966ad2e6e49bf62431f5a3e64d50173f86cf49c55377147b556a78ad9a173
+          board_status: supported
+  pointpillars_mmdet3d_car:
+    task: lidar3d
+    chips:
+      a1000:
+        parts:
+        - package: pointpillars_mmdet3d_car-a1000
+          stage: null
+          path: model/a1000/pointpillars_mmdet3d_car-a1000
+          config: conversion/configs/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.yaml
+          benchmark: benchmarks/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.md
+          model_uid: 3132159278
+          inputs:
+          - name: spatial_features
+            shape:
+            - 1
+            - 64
+            - 496
+            - 432
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 432
+            - 496
+            - 1
+          n_outputs: 1
+          size: 4850316
+          files:
+            pointpillars_mmdet3d_car.ModelGraph.bin: ecf7a9d46ae202a3c0bf9348d6d9ff06ff2a4f7f856bcb307cdc8760ad85ef0d
+            pointpillars_mmdet3d_car.ModelGraph.bin.txt: abcee167302ef10b552c2a6acd4b7eeba333941cdafae7c505a61c614d972545
+            pointpillars_mmdet3d_car.meta: bd7d7265d3fa03e311b110439607afdd14db7c2975530efb3d9d1855c6300bec
+            pointpillars_mmdet3d_car.sdag.bin: 94561119782260e421531f45d5e630853e7bac43af71d5a39ab753955b476bbd
+            weights.bin: 38784c73d7aa25fcf7190f76b366d19d0dcbf26c205c5fadd999a92707e9865a
+          board_status: supported
+      c1200:
+        parts:
+        - package: pointpillars_mmdet3d_car-c1200
+          stage: null
+          path: model/c1200/pointpillars_mmdet3d_car-c1200
+          config: conversion/configs/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.yaml
+          benchmark: benchmarks/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.md
+          model_uid: 3132159278
+          inputs:
+          - name: spatial_features
+            shape:
+            - 1
+            - 64
+            - 496
+            - 432
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 432
+            - 496
+            - 1
+          n_outputs: 1
+          size: 4850314
+          files:
+            pointpillars_mmdet3d_car.ModelGraph.bin: ecf7a9d46ae202a3c0bf9348d6d9ff06ff2a4f7f856bcb307cdc8760ad85ef0d
+            pointpillars_mmdet3d_car.ModelGraph.bin.txt: abcee167302ef10b552c2a6acd4b7eeba333941cdafae7c505a61c614d972545
+            pointpillars_mmdet3d_car.meta: a441a764c1a0ff9160365cae3e0d6dba8f2b8e9a0d52ac40627f8f16e9a54831
+            pointpillars_mmdet3d_car.sdag.bin: 94561119782260e421531f45d5e630853e7bac43af71d5a39ab753955b476bbd
+            weights.bin: 877ca92cf471d2e58d62166bc1476dc9b1073f09bba4bd4e78ff0211fe1778fd
+          board_status: supported

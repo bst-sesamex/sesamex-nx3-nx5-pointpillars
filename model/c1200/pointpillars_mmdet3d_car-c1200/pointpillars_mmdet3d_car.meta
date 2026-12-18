@@ -1,0 +1,104 @@
+{
+  "name": "pointpillars_mmdet3d_car",
+  "comp_version": "8.3.1-de1720ad",
+  "device": "C1200",
+  "meta_fmt_ver": 0.5,
+  "net_fw_commitid": "288cecf4",
+  "model_uid": 3132159278,
+  "has_edp_gemm": "N",
+  "dsp_op": "N",
+  "net_batch_size": 1,
+  "in_tensors": {
+    "num": 1,
+    "tensor_0": {
+      "name": "rf_000_DMA_IN_000_ts",
+      "tensor_name": "spatial_features",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.0625
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT8",
+      "Dim": {
+        "size": [
+          64,
+          432,
+          496,
+          1
+        ],
+        "pitch": [
+          64,
+          432,
+          496,
+          1
+        ]
+      }
+    }
+  },
+  "out_tensors": {
+    "num": 1,
+    "tensor_0": {
+      "name": "rf_003_CONV_002_ts",
+      "tensor_name": "/neck/Concat_all_children_output_0",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 20,
+      "dequant_scale": [
+        0.125,
+        0.125,
+        0.001953125,
+        0.001953125,
+        0.0078125,
+        0.00390625,
+        0.001953125,
+        0.00390625,
+        0.0078125,
+        0.001953125,
+        0.001953125,
+        0.0078125,
+        0.0078125,
+        0.001953125,
+        0.00390625,
+        0.0078125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT8",
+      "Dim": {
+        "size": [
+          20,
+          216,
+          248,
+          1
+        ],
+        "pitch": [
+          32,
+          216,
+          248,
+          1
+        ]
+      }
+    }
+  },
+  "activation": {
+    "size": 21430272
+  },
+  "weight": {
+    "size": 4844224
+  },
+  "task_num": 1,
+  "dag": {
+    "size": 1664
+  }
+}

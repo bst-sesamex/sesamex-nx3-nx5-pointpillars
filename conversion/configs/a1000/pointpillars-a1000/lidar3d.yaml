@@ -1,0 +1,53 @@
+# BSTNNX 8.3.1 compile config for model/a1000/pointpillars-a1000/
+# Run from conversion/:  bstnnx_run --config configs/a1000/pointpillars-a1000/lidar3d.yaml
+# BSTNNX 8.3.1 main-flow config for PointPillars (KITTI 4 classes) backbone + heads, A1000B0, QAT reload.
+# This is the config that produced model/a1000/pointpillars-a1000/ (only paths made relative).
+# Run from this directory, after generating the per-channel parameter file (see README):
+#   python3 expand_qparams.py --onnx assets/pointpillars/torch_frozen_model.onnx \
+#       --json assets/pointpillars/quant_param_dict_standard.json --out quant_param_dict_perchannel.json --mode wb
+#   bstnnx_run --config configs/a1000/pointpillars-a1000/lidar3d.yaml
+# No calibration data: all scales come from the QAT parameter file.
+model_name: pointpillar_backbone
+model_path: ./assets/pointpillars/torch_frozen_model.onnx
+non_image_input: true
+resume_from_breakpoint: false
+reset_node_name: false
+device_engine: A1000B0
+btmw_size: 2.5
+result_dir: ./output/pointpillars
+output_order:
+  "652": WHD
+  "661": WHD
+  "670": WHD
+  "679": WHD
+  "688": WHD
+  "697": WHD
+  "706": WHD
+  "715": WHD
+  "724": WHD
+  "733": WHD
+  "742": WHD
+  "751": WHD
+stage:
+- priority: 100
+  stage_name: pre_processing_stage
+- priority: 200
+  stage_name: graph_optimization_stage
+  optimization_parameters:
+    fuse_conv_add:
+      quant_params_json_path: ./quant_param_dict_perchannel.json
+- priority: 300
+  merge_output_convs: False
+  custom_json_spec: True
+  quant_params_json_path: ./quant_param_dict_perchannel.json
+  stage_name: quantization_stage
+- priority: 400
+  stage_name: graph_partition_stage
+- priority: 500
+  stage_name: section_binding_stage
+- priority: 600
+  stage_name: code_generation_stage
+- priority: 700
+  stage_name: code_compilation_stage
+- priority: 1500
+  stage_name: userland_stage

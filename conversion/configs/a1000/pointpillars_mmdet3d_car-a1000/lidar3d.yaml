@@ -1,0 +1,20 @@
+# BSTNNX 8.3.1 compile config for model/a1000/pointpillars_mmdet3d_car-a1000/
+# Run from conversion/:  bstnnx_run --config configs/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.yaml
+model_path: ./assets/pointpillars_mmdet3d_car/pointpillars_mmdet3d_car.onnx
+model_name: pointpillars_mmdet3d_car
+result_dir: ./output/pointpillars_mmdet3d_car-a1000
+device_engine: A1000B0
+license_free: true
+logging_level: INFO
+Quant:
+  inputs:
+  - name: spatial_features
+    data_reader_method: random_data_reader
+    non_image_input: true
+  size_limit: 20
+  accuracy_level: 1
+  quantization_method: weight_perchannel
+Backend:
+  net_batch_size: 1
+  emulation:
+    profiling_mode: 2
