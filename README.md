@@ -2,9 +2,9 @@ English | [简体中文](./README_cn.md)
 
 # PointPillars
 
-Target platforms are NX-3 (Kalos board, A1000 chip) and NX-5 (Aura board, C1200 chip).
+Supported platforms: **NX-3000-D008-M** and **NX-5000-D016-M**.
 
-LiDAR point-cloud 3D object detection with PointPillars (KITTI), including a SECOND-style 4-class model and two mmdetection3d models. The models are compiled with BSTNNX 8.3.1 for Black Sesame NX-3 (A1000) and NX-5 (C1200); this repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
+LiDAR point-cloud 3D object detection with PointPillars (KITTI), including a SECOND-style 4-class model and two mmdetection3d models. The models are compiled with BSTNNX 8.3.1 for both platforms. This repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
 
 ## Overview
 
@@ -29,7 +29,7 @@ Training code is not part of this repository.
 
 ## Supported models
 
-| Model | Task | Input | Parts | NX-3 (A1000) equivalent FPS | NX-5 (C1200) equivalent FPS |
+| Model | Task | Input | Parts | NX-3000-D008-M (FPS) | NX-5000-D016-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `pointpillars` | LiDAR 3D detection | 1x10x400x352 | 1 | [143.99](benchmarks/a1000/pointpillars-a1000/lidar3d.md) | [211.54](benchmarks/c1200/pointpillars-c1200/lidar3d.md) |
 | `pointpillars_mmdet3d_3class` | LiDAR 3D detection | 1x64x496x432 | 1 | [88.20](benchmarks/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.md) | [130.16](benchmarks/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.md) |
@@ -39,14 +39,14 @@ Each package runs with random inputs and batch size 1. After one warm-up, a mono
 
 ## Model packages
 
-| Chip | Model | Package directories (execution order) | Size | Config | Report |
+| Platform | Model | Package directories (execution order) | Size | Config | Report |
 |-|-|-|-:|-|-|
-| A1000 | `pointpillars` | `pointpillars-a1000` | 1.5 MiB | [1](conversion/configs/a1000/pointpillars-a1000/lidar3d.yaml) | [1](benchmarks/a1000/pointpillars-a1000/lidar3d.md) |
-| C1200 | `pointpillars` | `pointpillars-c1200` | 1.5 MiB | [1](conversion/configs/c1200/pointpillars-c1200/lidar3d.yaml) | [1](benchmarks/c1200/pointpillars-c1200/lidar3d.md) |
-| A1000 | `pointpillars_mmdet3d_3class` | `pointpillars_mmdet3d_3class-a1000` | 4.6 MiB | [1](conversion/configs/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.yaml) | [1](benchmarks/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.md) |
-| C1200 | `pointpillars_mmdet3d_3class` | `pointpillars_mmdet3d_3class-c1200` | 4.6 MiB | [1](conversion/configs/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.yaml) | [1](benchmarks/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.md) |
-| A1000 | `pointpillars_mmdet3d_car` | `pointpillars_mmdet3d_car-a1000` | 4.6 MiB | [1](conversion/configs/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.yaml) | [1](benchmarks/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.md) |
-| C1200 | `pointpillars_mmdet3d_car` | `pointpillars_mmdet3d_car-c1200` | 4.6 MiB | [1](conversion/configs/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.yaml) | [1](benchmarks/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.md) |
+| NX-3000-D008-M | `pointpillars` | `pointpillars-a1000` | 1.5 MiB | [1](conversion/configs/a1000/pointpillars-a1000/lidar3d.yaml) | [1](benchmarks/a1000/pointpillars-a1000/lidar3d.md) |
+| NX-5000-D016-M | `pointpillars` | `pointpillars-c1200` | 1.5 MiB | [1](conversion/configs/c1200/pointpillars-c1200/lidar3d.yaml) | [1](benchmarks/c1200/pointpillars-c1200/lidar3d.md) |
+| NX-3000-D008-M | `pointpillars_mmdet3d_3class` | `pointpillars_mmdet3d_3class-a1000` | 4.6 MiB | [1](conversion/configs/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.yaml) | [1](benchmarks/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.md) |
+| NX-5000-D016-M | `pointpillars_mmdet3d_3class` | `pointpillars_mmdet3d_3class-c1200` | 4.6 MiB | [1](conversion/configs/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.yaml) | [1](benchmarks/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.md) |
+| NX-3000-D008-M | `pointpillars_mmdet3d_car` | `pointpillars_mmdet3d_car-a1000` | 4.6 MiB | [1](conversion/configs/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.yaml) | [1](benchmarks/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.md) |
+| NX-5000-D016-M | `pointpillars_mmdet3d_car` | `pointpillars_mmdet3d_car-c1200` | 4.6 MiB | [1](conversion/configs/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.yaml) | [1](benchmarks/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.md) |
 
 The model packages are stored in this repository under `model/<chip>/<package>/` and can be used on the board right after cloning. Run `sh tools/verify.sh --chip <chip> <model>` to check every file against the SHA256 in `manifest.yaml`.
 
@@ -78,7 +78,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
 ```bash
-# On the board, from the repository root (use --chip a1000 on NX-3)
+# On the board, from the repository root (use --chip a1000 on NX-3000-D008-M)
 python3 tools/zoo.py list
 sh tools/verify.sh --chip c1200 pointpillars
 sh tools/run.sh pointpillars --chip c1200

@@ -2,9 +2,9 @@
 
 # PointPillars
 
-适用平台为 NX-3（Kalos 开发板，A1000 芯片）和 NX-5（Aura 开发板，C1200 芯片）。
+适用平台为 **NX-3000-D008-M** 和 **NX-5000-D016-M**。
 
-PointPillars 激光点云 3D 目标检测（KITTI），包含 SECOND 风格 4 类模型与两个 mmdetection3d 模型。模型由 BSTNNX 8.3.1 为黑芝麻 NX-3（A1000）与 NX-5（C1200）编译；本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
+PointPillars 激光点云 3D 目标检测（KITTI），包含 SECOND 风格 4 类模型与两个 mmdetection3d 模型。模型由 BSTNNX 8.3.1 为这两个平台编译。本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
 
 ## 概述
 
@@ -29,7 +29,7 @@ PointPillars 激光点云 3D 目标检测（KITTI），包含 SECOND 风格 4 �
 
 ## 支持的模型
 
-| 模型 | 任务 | 输入 | 段数 | NX-3（A1000）折算 FPS | NX-5（C1200）折算 FPS |
+| 模型 | 任务 | 输入 | 段数 | NX-3000-D008-M (FPS) | NX-5000-D016-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `pointpillars` | 激光点云 3D 检测 | 1x10x400x352 | 1 | [143.99](benchmarks/a1000/pointpillars-a1000/lidar3d.md) | [211.54](benchmarks/c1200/pointpillars-c1200/lidar3d.md) |
 | `pointpillars_mmdet3d_3class` | 激光点云 3D 检测 | 1x64x496x432 | 1 | [88.20](benchmarks/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.md) | [130.16](benchmarks/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.md) |
@@ -39,14 +39,14 @@ PointPillars 激光点云 3D 目标检测（KITTI），包含 SECOND 风格 4 �
 
 ## 模型包
 
-| 芯片 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
+| 平台 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
 |-|-|-|-:|-|-|
-| A1000 | `pointpillars` | `pointpillars-a1000` | 1.5 MiB | [1](conversion/configs/a1000/pointpillars-a1000/lidar3d.yaml) | [1](benchmarks/a1000/pointpillars-a1000/lidar3d.md) |
-| C1200 | `pointpillars` | `pointpillars-c1200` | 1.5 MiB | [1](conversion/configs/c1200/pointpillars-c1200/lidar3d.yaml) | [1](benchmarks/c1200/pointpillars-c1200/lidar3d.md) |
-| A1000 | `pointpillars_mmdet3d_3class` | `pointpillars_mmdet3d_3class-a1000` | 4.6 MiB | [1](conversion/configs/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.yaml) | [1](benchmarks/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.md) |
-| C1200 | `pointpillars_mmdet3d_3class` | `pointpillars_mmdet3d_3class-c1200` | 4.6 MiB | [1](conversion/configs/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.yaml) | [1](benchmarks/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.md) |
-| A1000 | `pointpillars_mmdet3d_car` | `pointpillars_mmdet3d_car-a1000` | 4.6 MiB | [1](conversion/configs/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.yaml) | [1](benchmarks/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.md) |
-| C1200 | `pointpillars_mmdet3d_car` | `pointpillars_mmdet3d_car-c1200` | 4.6 MiB | [1](conversion/configs/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.yaml) | [1](benchmarks/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.md) |
+| NX-3000-D008-M | `pointpillars` | `pointpillars-a1000` | 1.5 MiB | [1](conversion/configs/a1000/pointpillars-a1000/lidar3d.yaml) | [1](benchmarks/a1000/pointpillars-a1000/lidar3d.md) |
+| NX-5000-D016-M | `pointpillars` | `pointpillars-c1200` | 1.5 MiB | [1](conversion/configs/c1200/pointpillars-c1200/lidar3d.yaml) | [1](benchmarks/c1200/pointpillars-c1200/lidar3d.md) |
+| NX-3000-D008-M | `pointpillars_mmdet3d_3class` | `pointpillars_mmdet3d_3class-a1000` | 4.6 MiB | [1](conversion/configs/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.yaml) | [1](benchmarks/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.md) |
+| NX-5000-D016-M | `pointpillars_mmdet3d_3class` | `pointpillars_mmdet3d_3class-c1200` | 4.6 MiB | [1](conversion/configs/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.yaml) | [1](benchmarks/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.md) |
+| NX-3000-D008-M | `pointpillars_mmdet3d_car` | `pointpillars_mmdet3d_car-a1000` | 4.6 MiB | [1](conversion/configs/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.yaml) | [1](benchmarks/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.md) |
+| NX-5000-D016-M | `pointpillars_mmdet3d_car` | `pointpillars_mmdet3d_car-c1200` | 4.6 MiB | [1](conversion/configs/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.yaml) | [1](benchmarks/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.md) |
 
 模型包在本仓库 `model/<芯片>/<包目录>/` 下，克隆后可直接在板端使用。执行 `sh tools/verify.sh --chip <芯片> <模型>` 按 `manifest.yaml` 校验每个文件的 SHA256。
 
@@ -78,7 +78,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
 ```bash
-# 板端，在仓库根目录执行（在 A1000 平台上使用 --chip a1000）
+# 板端，在仓库根目录执行（在 NX-3000-D008-M 平台上使用 --chip a1000）
 python3 tools/zoo.py list
 sh tools/verify.sh --chip c1200 pointpillars
 sh tools/run.sh pointpillars --chip c1200

@@ -33,14 +33,14 @@ Paths in the scripts and configs are relative to `conversion/`; the export scrip
 
 ## Configs
 
-| Chip | Package | Config | Float model (`model_path`) | Shipped | Calibration input |
+| Platform | Package | Config | Float model (`model_path`) | Shipped | Calibration input |
 |-|-|-|-|-|-|
-| A1000 | `pointpillars-a1000` | [configs/a1000/pointpillars-a1000/lidar3d.yaml](configs/a1000/pointpillars-a1000/lidar3d.yaml) | `./assets/pointpillars/torch_frozen_model.onnx` | yes | QAT (see below) |
-| C1200 | `pointpillars-c1200` | [configs/c1200/pointpillars-c1200/lidar3d.yaml](configs/c1200/pointpillars-c1200/lidar3d.yaml) | `./assets/pointpillars/torch_frozen_model.onnx` | yes | QAT (see below) |
-| A1000 | `pointpillars_mmdet3d_3class-a1000` | [configs/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.yaml](configs/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.yaml) | `./assets/pointpillars_mmdet3d_3class/pointpillars_mmdet3d_3class.onnx` | yes | random |
-| C1200 | `pointpillars_mmdet3d_3class-c1200` | [configs/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.yaml](configs/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.yaml) | `./assets/pointpillars_mmdet3d_3class/pointpillars_mmdet3d_3class.onnx` | yes | random |
-| A1000 | `pointpillars_mmdet3d_car-a1000` | [configs/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.yaml](configs/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.yaml) | `./assets/pointpillars_mmdet3d_car/pointpillars_mmdet3d_car.onnx` | yes | random |
-| C1200 | `pointpillars_mmdet3d_car-c1200` | [configs/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.yaml](configs/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.yaml) | `./assets/pointpillars_mmdet3d_car/pointpillars_mmdet3d_car.onnx` | yes | random |
+| NX-3000-D008-M | `pointpillars-a1000` | [configs/a1000/pointpillars-a1000/lidar3d.yaml](configs/a1000/pointpillars-a1000/lidar3d.yaml) | `./assets/pointpillars/torch_frozen_model.onnx` | yes | QAT (see below) |
+| NX-5000-D016-M | `pointpillars-c1200` | [configs/c1200/pointpillars-c1200/lidar3d.yaml](configs/c1200/pointpillars-c1200/lidar3d.yaml) | `./assets/pointpillars/torch_frozen_model.onnx` | yes | QAT (see below) |
+| NX-3000-D008-M | `pointpillars_mmdet3d_3class-a1000` | [configs/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.yaml](configs/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.yaml) | `./assets/pointpillars_mmdet3d_3class/pointpillars_mmdet3d_3class.onnx` | yes | random |
+| NX-5000-D016-M | `pointpillars_mmdet3d_3class-c1200` | [configs/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.yaml](configs/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.yaml) | `./assets/pointpillars_mmdet3d_3class/pointpillars_mmdet3d_3class.onnx` | yes | random |
+| NX-3000-D008-M | `pointpillars_mmdet3d_car-a1000` | [configs/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.yaml](configs/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.yaml) | `./assets/pointpillars_mmdet3d_car/pointpillars_mmdet3d_car.onnx` | yes | random |
+| NX-5000-D016-M | `pointpillars_mmdet3d_car-c1200` | [configs/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.yaml](configs/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.yaml) | `./assets/pointpillars_mmdet3d_car/pointpillars_mmdet3d_car.onnx` | yes | random |
 
 ## QAT model
 

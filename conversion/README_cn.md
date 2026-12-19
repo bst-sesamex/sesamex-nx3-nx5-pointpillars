@@ -33,14 +33,14 @@ bstnnx_run --config configs/c1200/pointpillars-c1200/lidar3d.yaml
 
 ## 编译配置
 
-| 芯片 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
+| 平台 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
 |-|-|-|-|-|-|
-| A1000 | `pointpillars-a1000` | [configs/a1000/pointpillars-a1000/lidar3d.yaml](configs/a1000/pointpillars-a1000/lidar3d.yaml) | `./assets/pointpillars/torch_frozen_model.onnx` | 是 | QAT（见下文） |
-| C1200 | `pointpillars-c1200` | [configs/c1200/pointpillars-c1200/lidar3d.yaml](configs/c1200/pointpillars-c1200/lidar3d.yaml) | `./assets/pointpillars/torch_frozen_model.onnx` | 是 | QAT（见下文） |
-| A1000 | `pointpillars_mmdet3d_3class-a1000` | [configs/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.yaml](configs/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.yaml) | `./assets/pointpillars_mmdet3d_3class/pointpillars_mmdet3d_3class.onnx` | 是 | 随机 |
-| C1200 | `pointpillars_mmdet3d_3class-c1200` | [configs/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.yaml](configs/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.yaml) | `./assets/pointpillars_mmdet3d_3class/pointpillars_mmdet3d_3class.onnx` | 是 | 随机 |
-| A1000 | `pointpillars_mmdet3d_car-a1000` | [configs/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.yaml](configs/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.yaml) | `./assets/pointpillars_mmdet3d_car/pointpillars_mmdet3d_car.onnx` | 是 | 随机 |
-| C1200 | `pointpillars_mmdet3d_car-c1200` | [configs/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.yaml](configs/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.yaml) | `./assets/pointpillars_mmdet3d_car/pointpillars_mmdet3d_car.onnx` | 是 | 随机 |
+| NX-3000-D008-M | `pointpillars-a1000` | [configs/a1000/pointpillars-a1000/lidar3d.yaml](configs/a1000/pointpillars-a1000/lidar3d.yaml) | `./assets/pointpillars/torch_frozen_model.onnx` | 是 | QAT（见下文） |
+| NX-5000-D016-M | `pointpillars-c1200` | [configs/c1200/pointpillars-c1200/lidar3d.yaml](configs/c1200/pointpillars-c1200/lidar3d.yaml) | `./assets/pointpillars/torch_frozen_model.onnx` | 是 | QAT（见下文） |
+| NX-3000-D008-M | `pointpillars_mmdet3d_3class-a1000` | [configs/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.yaml](configs/a1000/pointpillars_mmdet3d_3class-a1000/lidar3d.yaml) | `./assets/pointpillars_mmdet3d_3class/pointpillars_mmdet3d_3class.onnx` | 是 | 随机 |
+| NX-5000-D016-M | `pointpillars_mmdet3d_3class-c1200` | [configs/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.yaml](configs/c1200/pointpillars_mmdet3d_3class-c1200/lidar3d.yaml) | `./assets/pointpillars_mmdet3d_3class/pointpillars_mmdet3d_3class.onnx` | 是 | 随机 |
+| NX-3000-D008-M | `pointpillars_mmdet3d_car-a1000` | [configs/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.yaml](configs/a1000/pointpillars_mmdet3d_car-a1000/lidar3d.yaml) | `./assets/pointpillars_mmdet3d_car/pointpillars_mmdet3d_car.onnx` | 是 | 随机 |
+| NX-5000-D016-M | `pointpillars_mmdet3d_car-c1200` | [configs/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.yaml](configs/c1200/pointpillars_mmdet3d_car-c1200/lidar3d.yaml) | `./assets/pointpillars_mmdet3d_car/pointpillars_mmdet3d_car.onnx` | 是 | 随机 |
 
 ## QAT 模型
 
